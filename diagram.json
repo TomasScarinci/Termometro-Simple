@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "Tomas Scarinci",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": -99,
+      "left": -104.2,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-tm1637-7segment",
+      "id": "sevseg1",
+      "top": -19.24,
+      "left": -290.57,
+      "attrs": { "color": "red" }
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -172.5, "left": 196.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "sevseg1:GND", "uno:GND.2", "black", [ "h0" ] ],
+    [ "sevseg1:VCC", "uno:5V", "red", [ "h0" ] ],
+    [ "uno:12", "sevseg1:DIO", "gold", [ "h28.8", "v-143.5", "h-240", "v163.2" ] ],
+    [ "sevseg1:CLK", "uno:11", "orange", [ "h19.2", "v-163.2", "h259.2", "v162.6" ] ],
+    [ "uno:GND.1", "dht1:GND", "black", [ "h0" ] ],
+    [ "dht1:VCC", "uno:5V", "red", [ "v201.6", "h-297.6", "v-115.2", "h28.7" ] ],
+    [ "dht1:SDA", "uno:10", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
